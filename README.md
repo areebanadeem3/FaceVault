@@ -7,7 +7,7 @@ Sort your photos into one folder per person, without storing any photo twice. A 
 ## Using the interface
 
 1. **Add photos.** Open **Ingest** and upload images, or upload a whole folder (with its subfolders). To try it, upload the `demo_photos` folder. Photos already in the vault are skipped.
-2. **Browse people.** **People** shows one folder per person. Open a folder to see that person's photos, including group photos shared with others. Photos with no recognised face go to **Unsorted**. **View** on any photo shows it full screen; **X** closes it.
+2. **Browse people.** **People** shows one folder per person. Open a folder to see that person's photos, including group photos shared with others. Photos with no recognised face go to **Unsorted**. **View** on any photo shows it full screen.
 3. **Remove a photo.** **Delete** on any photo removes it from the vault and from every folder it appears in.
 4. **Start over.** **Reset App** deletes every photo and folder from the vault after you confirm.
 
@@ -71,7 +71,7 @@ Each photo is saved once in `vault/originals/`. Each person's folder in `vault/p
 
    Then open http://localhost:8501. The first run downloads the two face models it needs (about 175 MB) into `app/models/`, with a progress screen.
 
-3. Optional: run the tests and the benchmark:
+3. run the tests and the benchmark:
 
    ```bash
    pytest app
