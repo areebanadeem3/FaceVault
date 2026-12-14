@@ -1,0 +1,83 @@
+:root {
+  --fv-beige: #F3ECE1;
+  --fv-black: #1A1715;
+  --fv-brown: #6B4C3B;
+  --fv-white: #FFFFFF;
+}
+
+#MainMenu, footer, [data-testid="stToolbar"], [data-testid="stDecoration"],
+[data-testid="stStatusWidget"], header[data-testid="stHeader"] {
+  display: none !important;
+}
+
+.stApp { background-color: var(--fv-beige); color: var(--fv-black); }
+.block-container { max-width: 1140px; padding-top: 1.35rem; padding-bottom: 2.8rem; }
+html, body, [class*="css"], h1, h2, h3, h4, p, label, span { color: var(--fv-black); }
+hr { border: none !important; border-top: 1px solid var(--fv-beige) !important; margin: 0.85rem 0 !important; }
+
+.fv-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-bottom: 0.9rem; margin-bottom: 0.9rem;
+  border-bottom: 1px solid var(--fv-brown); gap: 1rem; flex-wrap: wrap;
+}
+.fv-brand { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.02em; color: var(--fv-black); }
+.fv-stats { display: flex; gap: 0.55rem; flex-wrap: wrap; }
+.fv-stat {
+  background: var(--fv-white); border: 1px solid var(--fv-brown); border-radius: 6px;
+  padding: 0.3rem 0.7rem; display: flex; align-items: baseline; gap: 0.42rem;
+}
+.fv-stat-val { font-size: 0.92rem; font-weight: 700; color: var(--fv-black); }
+.fv-stat-lbl { font-size: 0.71rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--fv-brown); }
+.fv-nav-rule { border-top: 1px solid var(--fv-brown); margin: 0.35rem 0 1rem 0; }
+
+.fv-label { font-size: 0.73rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--fv-brown); margin-bottom: 0.55rem; }
+.fv-meta { font-size: 0.79rem; color: var(--fv-brown); margin-top: 0.22rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fv-filename { font-size: 0.83rem; font-weight: 600; color: var(--fv-black); margin-top: 0.32rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fv-notice {
+  background: var(--fv-white); border: 1px solid var(--fv-brown); border-left: 4px solid var(--fv-brown);
+  color: var(--fv-black); padding: 0.62rem 0.9rem; border-radius: 6px; font-size: 0.87rem; margin: 0.5rem 0;
+}
+.fv-notice-strong { border-left: 4px solid var(--fv-black); font-weight: 600; }
+
+
+.stButton > button { border-radius: 6px; font-weight: 600; font-size: 0.84rem; border: 1px solid var(--fv-brown); background-color: var(--fv-white); color: var(--fv-black); transition: none; }
+.stButton > button:hover { background-color: var(--fv-beige); border-color: var(--fv-black); color: var(--fv-black); }
+.stButton > button:disabled { background-color: var(--fv-beige); border-color: var(--fv-brown); color: var(--fv-brown); opacity: 0.55; }
+.stButton > button[kind="primary"] { background-color: var(--fv-brown); color: var(--fv-white); border: 1px solid var(--fv-brown); }
+.stButton > button[kind="primary"] p, .stButton > button[kind="primary"] span { color: var(--fv-white) !important; }
+.stButton > button[kind="primary"]:hover { background-color: var(--fv-black); border-color: var(--fv-black); color: var(--fv-white); }
+
+.stTextInput input, .stSelectbox [data-baseweb="select"] > div {
+  background-color: var(--fv-white) !important; color: var(--fv-black) !important;
+  border: 1px solid var(--fv-brown) !important; border-radius: 6px !important; box-shadow: none !important;
+}
+[data-baseweb="popover"], [data-baseweb="popover"] [role="listbox"] { background-color: var(--fv-white) !important; border: 1px solid var(--fv-brown) !important; }
+[data-baseweb="popover"] [role="option"] { background-color: var(--fv-white) !important; color: var(--fv-black) !important; }
+[data-baseweb="popover"] [role="option"]:hover, [data-baseweb="popover"] [role="option"][aria-selected="true"] { background-color: var(--fv-beige) !important; color: var(--fv-black) !important; }
+
+[data-testid="stFileUploader"] section { background-color: var(--fv-beige) !important; border: 1px dashed var(--fv-brown) !important; border-radius: 6px !important; }
+[data-testid="stFileUploader"] small, [data-testid="stFileUploader"] svg { color: var(--fv-brown) !important; fill: var(--fv-brown) !important; }
+[data-testid="stFileUploader"] button { background-color: var(--fv-white) !important; color: var(--fv-black) !important; border: 1px solid var(--fv-brown) !important; }
+
+.stProgress > div > div > div { background-color: var(--fv-brown) !important; }
+.stProgress > div > div { background-color: var(--fv-white) !important; border: 1px solid var(--fv-brown) !important; }
+
+[data-testid="stVerticalBlockBorderWrapper"] { background-color: var(--fv-white) !important; border: 1px solid var(--fv-brown) !important; border-radius: 8px !important; }
+[data-testid="stImage"] img { border-radius: 6px; border: 1px solid var(--fv-brown); }
+
+/* No hover toolbar (full-screen button) on images */
+[data-testid="stElementToolbar"] { display: none !important; }
+
+/* View: full-screen photo viewer, like Streamlit's own full screen, with the dialog's X to close */
+[role="dialog"] {
+  position: fixed; inset: 0; width: 100vw !important; max-width: 100vw !important; height: 100vh;
+  margin: 0 !important; border-radius: 0 !important; padding: 0.6rem 0.8rem !important;
+  background: var(--fv-black) !important; color: var(--fv-white);
+}
+[role="dialog"] h2 { color: var(--fv-white); }
+[role="dialog"] [data-testid="stFullScreenFrame"],
+[role="dialog"] [data-testid="stFullScreenFrame"] > div,
+[role="dialog"] [data-testid="stImage"],
+[role="dialog"] [data-testid="stImageContainer"] { width: 100% !important; max-width: 100% !important; }
+/* fill the screen as far as the aspect ratio allows, centred, never cropped */
+[role="dialog"] img { width: 100% !important; height: calc(100vh - 7.5rem); max-height: none; object-fit: contain; display: block; border: none; }

@@ -1,0 +1,335 @@
+{
+  "dataset": {
+    "people": [
+      "Andrew Garfield",
+      "Armie Hammer",
+      "Henry Cavill",
+      "Hugh Jackman",
+      "Ian Somerhalder",
+      "Jesse Eisenberg",
+      "Luke Evans",
+      "Paul Wesley",
+      "Robert Pattinson",
+      "Taylor Lautner"
+    ],
+    "solo_count": 100,
+    "group_count": 100,
+    "total_count": 200
+  },
+  "config": {
+    "cluster_merge_threshold": 0.4,
+    "blurry_assign_threshold": 0.35,
+    "blur_laplacian_threshold": 55.0,
+    "min_core_det_score": 0.65,
+    "max_core_rms_px": 9.0
+  },
+  "stages": [
+    {
+      "stage": "Before DIP (Pretrained Only \u00b7 Raw BBox)",
+      "faces_detected": 312,
+      "true_people": 10,
+      "folders_created": 53,
+      "junk_folders": 43,
+      "impure_folders": 0,
+      "unsorted_faces": 0,
+      "must_not_link_blocks": 0,
+      "low_light_triggered": 0,
+      "local_backlit_rescued": 0,
+      "sharp_faces": 293,
+      "blurry_or_profile_faces": 19,
+      "solo_bcubed": {
+        "precision": 1.0,
+        "recall": 0.796,
+        "f1": 0.8864
+      },
+      "solo": {
+        "photos": 100,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 100,
+        "tp": 100,
+        "fp": 0,
+        "fn": 0
+      },
+      "group": {
+        "photos": 100,
+        "precision": 0.9942,
+        "recall": 0.8066,
+        "f1": 0.8906,
+        "exact_match": 69,
+        "tp": 171,
+        "fp": 1,
+        "fn": 41
+      },
+      "combined": {
+        "photos": 200,
+        "precision": 0.9963,
+        "recall": 0.8686,
+        "f1": 0.9281,
+        "exact_match": 169,
+        "tp": 271,
+        "fp": 1,
+        "fn": 41
+      }
+    },
+    {
+      "stage": "+ Umeyama 5-Point SVD Alignment",
+      "faces_detected": 312,
+      "true_people": 10,
+      "folders_created": 12,
+      "junk_folders": 2,
+      "impure_folders": 0,
+      "unsorted_faces": 0,
+      "must_not_link_blocks": 0,
+      "low_light_triggered": 0,
+      "local_backlit_rescued": 0,
+      "sharp_faces": 287,
+      "blurry_or_profile_faces": 25,
+      "solo_bcubed": {
+        "precision": 1.0,
+        "recall": 0.982,
+        "f1": 0.9909
+      },
+      "solo": {
+        "photos": 100,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 100,
+        "tp": 100,
+        "fp": 0,
+        "fn": 0
+      },
+      "group": {
+        "photos": 100,
+        "precision": 1.0,
+        "recall": 0.9953,
+        "f1": 0.9976,
+        "exact_match": 99,
+        "tp": 211,
+        "fp": 0,
+        "fn": 1
+      },
+      "combined": {
+        "photos": 200,
+        "precision": 1.0,
+        "recall": 0.9968,
+        "f1": 0.9984,
+        "exact_match": 199,
+        "tp": 311,
+        "fp": 0,
+        "fn": 1
+      }
+    },
+    {
+      "stage": "+ Adaptive Low-Light (YCrCb Gamma+CLAHE)",
+      "faces_detected": 313,
+      "true_people": 10,
+      "folders_created": 13,
+      "junk_folders": 3,
+      "impure_folders": 0,
+      "unsorted_faces": 0,
+      "must_not_link_blocks": 0,
+      "low_light_triggered": 95,
+      "local_backlit_rescued": 0,
+      "sharp_faces": 293,
+      "blurry_or_profile_faces": 20,
+      "solo_bcubed": {
+        "precision": 1.0,
+        "recall": 0.982,
+        "f1": 0.9909
+      },
+      "solo": {
+        "photos": 100,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 100,
+        "tp": 100,
+        "fp": 0,
+        "fn": 0
+      },
+      "group": {
+        "photos": 100,
+        "precision": 1.0,
+        "recall": 0.9953,
+        "f1": 0.9976,
+        "exact_match": 99,
+        "tp": 211,
+        "fp": 0,
+        "fn": 1
+      },
+      "combined": {
+        "photos": 200,
+        "precision": 1.0,
+        "recall": 0.9968,
+        "f1": 0.9984,
+        "exact_match": 199,
+        "tp": 311,
+        "fp": 0,
+        "fn": 1
+      }
+    },
+    {
+      "stage": "+ Flip TTA",
+      "faces_detected": 313,
+      "true_people": 10,
+      "folders_created": 13,
+      "junk_folders": 3,
+      "impure_folders": 0,
+      "unsorted_faces": 0,
+      "must_not_link_blocks": 0,
+      "low_light_triggered": 95,
+      "local_backlit_rescued": 0,
+      "sharp_faces": 293,
+      "blurry_or_profile_faces": 20,
+      "solo_bcubed": {
+        "precision": 1.0,
+        "recall": 0.982,
+        "f1": 0.9909
+      },
+      "solo": {
+        "photos": 100,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 100,
+        "tp": 100,
+        "fp": 0,
+        "fn": 0
+      },
+      "group": {
+        "photos": 100,
+        "precision": 1.0,
+        "recall": 0.9953,
+        "f1": 0.9976,
+        "exact_match": 99,
+        "tp": 211,
+        "fp": 0,
+        "fn": 1
+      },
+      "combined": {
+        "photos": 200,
+        "precision": 1.0,
+        "recall": 0.9968,
+        "f1": 0.9984,
+        "exact_match": 199,
+        "tp": 311,
+        "fp": 0,
+        "fn": 1
+      }
+    },
+    {
+      "stage": "+ Two-Pass Quality Gate",
+      "faces_detected": 313,
+      "true_people": 10,
+      "folders_created": 10,
+      "junk_folders": 0,
+      "impure_folders": 0,
+      "unsorted_faces": 2,
+      "must_not_link_blocks": 0,
+      "low_light_triggered": 95,
+      "local_backlit_rescued": 0,
+      "sharp_faces": 293,
+      "blurry_or_profile_faces": 20,
+      "solo_bcubed": {
+        "precision": 1.0,
+        "recall": 0.982,
+        "f1": 0.9909
+      },
+      "solo": {
+        "photos": 100,
+        "precision": 1.0,
+        "recall": 0.99,
+        "f1": 0.995,
+        "exact_match": 99,
+        "tp": 99,
+        "fp": 0,
+        "fn": 1
+      },
+      "group": {
+        "photos": 100,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 100,
+        "tp": 212,
+        "fp": 0,
+        "fn": 0
+      },
+      "combined": {
+        "photos": 200,
+        "precision": 1.0,
+        "recall": 0.9968,
+        "f1": 0.9984,
+        "exact_match": 199,
+        "tp": 311,
+        "fp": 0,
+        "fn": 1
+      }
+    },
+    {
+      "stage": "+ Must-Not-Link (Full Pipeline)",
+      "faces_detected": 313,
+      "true_people": 10,
+      "folders_created": 10,
+      "junk_folders": 0,
+      "impure_folders": 0,
+      "unsorted_faces": 2,
+      "must_not_link_blocks": 0,
+      "low_light_triggered": 95,
+      "local_backlit_rescued": 0,
+      "sharp_faces": 293,
+      "blurry_or_profile_faces": 20,
+      "solo_bcubed": {
+        "precision": 1.0,
+        "recall": 0.982,
+        "f1": 0.9909
+      },
+      "solo": {
+        "photos": 100,
+        "precision": 1.0,
+        "recall": 0.99,
+        "f1": 0.995,
+        "exact_match": 99,
+        "tp": 99,
+        "fp": 0,
+        "fn": 1
+      },
+      "group": {
+        "photos": 100,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 100,
+        "tp": 212,
+        "fp": 0,
+        "fn": 0
+      },
+      "combined": {
+        "photos": 200,
+        "precision": 1.0,
+        "recall": 0.9968,
+        "f1": 0.9984,
+        "exact_match": 199,
+        "tp": 311,
+        "fp": 0,
+        "fn": 1
+      }
+    }
+  ],
+  "vault_storage": {
+    "photos": 200,
+    "people_folders": 10,
+    "junk_folders": 0,
+    "unsorted_photos": 1,
+    "total_pointers": 312,
+    "originals_bytes": 6467405,
+    "naive_copy_bytes": 11707596,
+    "saved_bytes": 5240191,
+    "savings_pct": 44.76,
+    "broken_pointers": 0,
+    "zero_duplicate_verified": true
+  }
+}
